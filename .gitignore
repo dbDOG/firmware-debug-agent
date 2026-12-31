@@ -1,0 +1,111 @@
+# ==============================================================================
+# Firmware Debug Agent — .gitignore
+# Excludes temporary files, caches, logs, machine-private configs, secrets,
+# and compiled firmware binaries while keeping templates and synthetic tests.
+# ==============================================================================
+
+# --- OS & Editor / IDE Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# --- Temporary & Unpacked Working Files ---
+*.tmp
+*.temp
+*.bak
+*.orig
+tmp/
+temp/
+.tmp/
+unpacked/
+
+# --- Logs, Captures & Session Runtime Outputs ---
+*.log
+logs/
+*.pcap
+*.pcapng
+*.dmp
+*.crash
+*.trace
+*.rtt
+JLinkLog.txt
+*.jlink
+/sessions/
+*.session.json
+
+# --- Caches & Local Tool Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+node_modules/
+.npm/
+.cache/
+
+# --- Machine-Private Station / Local Overrides ---
+.firmware-debug/
+/stations/
+station.json
+*.station.json
+*.local.json
+*.local.yaml
+*.local.yml
+*.local.toml
+*.private.*
+mcp.json
+.mcp.json
+/.agents/skills/
+
+# --- Secrets & Credentials ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.secret
+*secrets*.json
+*credentials*.json
+
+# --- Build Outputs & Compiled Firmware Artifacts ---
+build/
+dist/
+out/
+Objects/
+Listings/
+*.o
+*.d
+*.crf
+*.dep
+*.map
+*.lst
+*.axf
+*.elf
+*.hex
+*.bin
+*.uvproj
+*.uvprojx
+*.uvmpw
+*.uvopt
+*.uvoptx
+*.uvguix.*
+
+# Keep example templates and synthetic test fixtures trackable
+!*.example.json
+!tests/fixtures/**
+!examples/**/debug/**
+!examples/**/*.json

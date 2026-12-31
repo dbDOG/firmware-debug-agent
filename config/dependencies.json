@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "projectVersion": "1.0.0",
+  "checkedAt": "2026-12-31",
+  "upstreamMetadataNotice": "All upstreamLatest fields in this file are static point-in-time snapshots verified on 2026-12-31, NOT live registry queries. Local installedVersion values are detected only at runtime and are never committed to this baseline.",
+  "statusDefinitions": {
+    "PASS": {
+      "exitCode": 0,
+      "description": "Component meets the checked layer requirements for the selected profile (or optional/non-required absence is healthy)."
+    },
+    "PARTIAL": {
+      "exitCode": 0,
+      "description": "Non-blocking gap or anomaly such as broken optional path configuration, stale Bridge metadata, or unconfirmed possible Skill overlap."
+    },
+    "NOT_INSTALLED": {
+      "exitCode": 0,
+      "description": "Optional project-specific component is not installed; does not degrade Standard or Full base readiness."
+    },
+    "UNVERIFIED_VERSION": {
+      "exitCode": 1,
+      "description": "Component exists or matches interface partially, but version/variant/provenance is not verified as equivalent to the tested baseline."
+    },
+    "MISSING": {
+      "exitCode": 2,
+      "description": "Required component for the selected profile was not found."
+    },
+    "INCOMPATIBLE": {
+      "exitCode": 2,
+      "description": "Version, entrypoint, contract schema, extension coupling, or launch command is incompatible or unsafe."
+    },
+    "CONFLICT": {
+      "exitCode": 2,
+      "description": "Confirmed routing/safety conflict with an overlapping third-party Skill."
+    },
+    "UNKNOWN": {
+      "exitCode": 3,
+      "description": "State could not be determined reliably due to missing evidence, timeout, or probe error."
+    }
+  },
+  "evidenceLayers": {
+    "A_STATIC": "Static file presence, package/toolchain version strings, hashes, and local config metadata. Does NOT imply runtime contract or hardware verification.",
+    "B_RUNTIME_CONTRACT": "Opt-in --runtime-probe JSON-RPC initialize + notifications/initialized + tools/list inspection. Does NOT imply behavioral or hardware safety verification.",
+    "C_BEHAVIOR_VERIFICATION": "Historical automated tests, loopback integration tests, or scoped single-bench hardware verification records. Never inferred from Layer A or Layer B alone."
+  },
+  "profiles": {
+    "standard": {
+      "displayName": "Standard (SWD / GDB / Offline Safety Gates, No VS Code Required)",
+      "requiresVsCode": false,
+      "requiredComponents": [
+        "firmware-debug-agent",
+        "firmware-debug-workflow",
+        "firmware-debug-gdb",
+        "python",
+        "nodejs-npm",
+        "jlink-mcp-fork",
+        "segger-jlink",
+        "arm-gnu-gdb"
+      ],
+      "optionalComponents": [
+        "keil-uv4"
+      ],
+      "description": "Core firmware debugging workflow using both peer Skills, zero-dependency Python safety scripts, source-built jlink-mcp fork (49 tools), SEGGER J-Link, and Arm GNU GDB. Does NOT require VS Code or Serial-Agent."
+    },
+    "full": {
+      "displayName": "Full (Standard + VS Code Serial-Agent UART / USB CDC & IDE Bridge)",
+      "requiresVsCode": true,
+      "requiredComponents": [
+        "firmware-debug-agent",
+        "firmware-debug-workflow",
+        "firmware-debug-gdb",
+        "python",
+        "nodejs-npm",
+        "jlink-mcp-fork",
+        "segger-jlink",
+        "arm-gnu-gdb",
+        "vscode",
+        "serial-agent-mcp",
+        "serial-agent-vscode-ext",
+        "serial-agent-bridge"
+      ],
+      "optionalComponents": [
+        "keil-uv4"
+      ],
+      "description": "Everything in Standard plus VS Code, upstream Serial-Agent MCP (commit 69d1933, 14 tools), VS Code extension ranceowo.serialagent-vscode@1.2.1, and the extension-managed Bridge runtime."
+    }
+  },
+  "skillConflictRules": {
+    "overlappingConflictNames": [
+      "embedded-debugging",
+      "workflow",
+      "jlink",
+      "keil",
+      "serial"
+    ],
+    "optionalSerialNames": [
+      "serialagent",
+      "serialagent-skill",
+      "serial-agent"
+    ],
+    "nonOverlappingOptionalNames": [
+      "gcc",
+      "eide",
+      "can",
+      "net",
+      "terminal",
+      "openocd",
+      "probe-rs"
+    ],
+    "upstreamSerialSkillMdLfSha256": "F7F7D72EB195034B5D2D4A3CFEFACFA3DCB60B0D9DF18CFD1F23416716CE6AAC",
+    "upstreamSerialSkillMdRawCrlfSha256": "A844ACEDF248D1BD0FD8C585C2BD4F53DF13DAC644C4C1366590E086BC0D77E1"
+  },
+  "components": [
+    {
+      "componentId": "firmware-debug-agent",
+      "displayName": "firmware-debug-agent (Main Repository)",
+      "componentType": "toolkit",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "self",
+      "sourceRepository": "https://github.com/dbDOG/firmware-debug-agent",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "1.0.0",
+      "testedVersion": "1.0.0",
+      "upstreamLatest": {
+        "version": "1.0.0",
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Official source-only GitHub release (planned URL; repository creation and final ownership review pending)."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/dbDOG/firmware-debug-agent",
+      "installationGuide": "docs/quick-start.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Do not copy private station configs, probe serials, or firmware binaries into this repository."
+      ],
+      "verificationLevel": "offline_and_mock_verified",
+      "missingImpact": "Core offline scripts, config templates, and safety gates are unavailable."
+    },
+    {
+      "componentId": "firmware-debug-workflow",
+      "displayName": "firmware-debug-workflow Skill",
+      "componentType": "skill",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "self",
+      "sourceRepository": "https://github.com/dbDOG/firmware-debug-agent",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "1.0.0",
+      "testedVersion": "1.0.0",
+      "upstreamLatest": {
+        "version": "1.0.0",
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Shipped inside skills/firmware-debug-workflow/."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/dbDOG/firmware-debug-agent",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "May conflict with overlapping third-party embedded Skills if co-enabled without host exclusion."
+      ],
+      "verificationLevel": "offline_and_mock_verified",
+      "missingImpact": "Closed-loop triage, evidence routing, and Build-Flash-Verify workflow guidance are unavailable."
+    },
+    {
+      "componentId": "firmware-debug-gdb",
+      "displayName": "firmware-debug-gdb Skill",
+      "componentType": "skill",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "self",
+      "sourceRepository": "https://github.com/dbDOG/firmware-debug-agent",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "1.0.0",
+      "testedVersion": "1.0.0",
+      "upstreamLatest": {
+        "version": "1.0.0",
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Shipped inside skills/firmware-debug-gdb/."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/dbDOG/firmware-debug-agent",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Do not enable jlink-mcp's bundled skills/embedded-debugging Skill alongside this Skill."
+      ],
+      "verificationLevel": "offline_and_mock_verified",
+      "missingImpact": "Source-level GDB intent isolation, DEMCR/FPB safety gates, and teardown guidance are unavailable."
+    },
+    {
+      "componentId": "python",
+      "displayName": "Python (Standard Library Only)",
+      "componentType": "host_toolchain",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": "https://github.com/python/cpython",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": ">=3.10",
+      "minVersion": "3.10.0",
+      "testedVersion": "3.12",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Not polled remotely; any maintained Python 3.10+ release satisfies stdlib-only scripts."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://www.python.org/downloads/",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Python <3.10 lacks required typing and stdlib compatibility."
+      ],
+      "verificationLevel": "offline_verified",
+      "missingImpact": "All scripts/*.py offline discovery, config validation, Flash safety, session lock, and dependency checks cannot run."
+    },
+    {
+      "componentId": "nodejs-npm",
+      "displayName": "Node.js & npm",
+      "componentType": "host_toolchain",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": "https://github.com/nodejs/node",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": ">=18.0.0",
+      "minVersion": "18.0.0",
+      "testedVersion": "22.x",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Not polled remotely; any maintained Node.js 18+ LTS release with npm is expected."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://nodejs.org/en/download",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Node.js <18 lacks baseline compatibility for MCP server builds and runtime APIs."
+      ],
+      "verificationLevel": "offline_verified",
+      "missingImpact": "Cannot build or launch jlink-mcp or Serial-Agent MCP servers."
+    },
+    {
+      "componentId": "jlink-mcp-fork",
+      "displayName": "J-Link MCP Companion Fork (49 Tools)",
+      "componentType": "mcp_server",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "fork_companion",
+      "sourceRepository": "https://github.com/dbDOG/jlink-mcp",
+      "upstreamOriginRepository": "https://github.com/Klievan/jlink-mcp",
+      "upstreamOriginCommit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "0.8.0-fwdbg.2",
+      "testedVersion": "0.8.0-local.2-rc.1",
+      "acceptedVersions": ["0.8.0-fwdbg.2", "0.8.0-local.2-rc.1"],
+      "expectedToolCount": 49,
+      "recommendedEntrypoint": "out/mcp/standalone.js",
+      "upstreamLatest": {
+        "version": "v0.8.0 (upstream base)",
+        "commit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+        "checkedAt": "2026-12-31",
+        "notes": "Static snapshot on 2026-12-31. Upstream Klievan/jlink-mcp v0.8.0 ships 48 tools and lacks fork safety patches."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/dbDOG/jlink-mcp",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [
+        "list_devices",
+        "check_setup",
+        "search_devices",
+        "set_device",
+        "set_serial_number",
+        "set_svd_path",
+        "set_rtt_address",
+        "get_config",
+        "start_debug_session",
+        "snapshot",
+        "diagnose_crash",
+        "device_info",
+        "halt",
+        "resume",
+        "reset",
+        "step",
+        "read_memory",
+        "write_memory",
+        "read_registers",
+        "read_register",
+        "probe_command",
+        "flash",
+        "erase",
+        "list_peripherals",
+        "read_peripheral",
+        "decode_register",
+        "set_breakpoint",
+        "clear_breakpoints",
+        "gdb_server_start",
+        "gdb_server_stop",
+        "gdb_server_status",
+        "gdb_connect",
+        "gdb_load",
+        "gdb_command",
+        "gdb_wait",
+        "gdb_backtrace",
+        "gdb_disconnect",
+        "gdb_short_halt_experiment",
+        "rtt_connect",
+        "rtt_disconnect",
+        "rtt_read",
+        "rtt_search",
+        "rtt_send",
+        "rtt_status",
+        "rtt_clear",
+        "telnet_proxy_start",
+        "telnet_proxy_stop",
+        "telnet_proxy_status",
+        "telnet_proxy_read"
+      ],
+      "optionalTools": [],
+      "criticalSchemaRules": {
+        "gdb_server_start": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "maxAttempts": { "types": ["integer", "number"] },
+            "seggerLog": { "types": ["boolean"] },
+            "logDir": { "types": ["string"] }
+          }
+        },
+        "gdb_disconnect": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "exitPolicy": {
+              "types": ["string"],
+              "requiredEnumValues": ["leave-halted", "leave-running", "reset"],
+              "forbiddenDefaults": ["reset"]
+            },
+            "authorizeReset": { "types": ["boolean"], "forbiddenDefaults": [true] },
+            "resetHalt": { "types": ["boolean"] }
+          }
+        },
+        "gdb_server_stop": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "exitPolicy": {
+              "types": ["string"],
+              "requiredEnumValues": ["leave-halted", "leave-running", "reset"],
+              "forbiddenDefaults": ["reset"]
+            },
+            "authorizeReset": { "types": ["boolean"], "forbiddenDefaults": [true] },
+            "resetHalt": { "types": ["boolean"] }
+          }
+        },
+        "gdb_short_halt_experiment": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "haltBudgetMs": { "types": ["integer", "number"] },
+            "inspectProfile": {
+              "types": ["string"],
+              "requiredEnumValues": ["none", "minimal-core"]
+            }
+          }
+        },
+        "gdb_load": {
+          "expectedRequiredParams": ["elfFile"],
+          "allowedRequiredParams": ["elfFile"],
+          "paramRules": {
+            "elfFile": { "types": ["string"] },
+            "flash": { "types": ["boolean"], "forbiddenDefaults": [true] }
+          }
+        },
+        "gdb_connect": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "elfFile": { "types": ["string"] },
+            "host": { "types": ["string"] },
+            "port": { "types": ["integer", "number"] }
+          }
+        }
+      },
+      "contractFixture": "tests/fixtures/jlink_mcp_tools_fork_v0_8_0.json",
+      "knownIncompatibilities": [
+        "Using npx -y jlink-mcp pulls upstream Klievan/jlink-mcp v0.8.0 (48 tools), not this 49-tool fork.",
+        "Upstream v0.8.0 writes DEMCR = 0 on disarm (breaking DWT->CYCCNT firmware), uses Windows proc.kill('SIGINT'), and lacks gdb_short_halt_experiment and exitPolicy.",
+        "Schema equality alone does NOT prove Layer C safe DEMCR RMW behavior; verify source provenance and runtime behavior separately.",
+        "Do not enable bundled skills/embedded-debugging alongside firmware-debug-agent."
+      ],
+      "verificationLevel": "reference_bench_verified_via_0_8_0_local_2_rc_1_public_rebuild_offline_verified",
+      "missingImpact": "All SWD/GDB, register, memory, SVD, RTT, crash-diagnosis, and short-Halt MCP capabilities are unavailable."
+    },
+    {
+      "componentId": "segger-jlink",
+      "displayName": "SEGGER J-Link Software and Documentation Pack",
+      "componentType": "host_toolchain",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": null,
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "V7.x / V8.x (official vendor package)",
+      "testedVersion": "V8.94",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Proprietary vendor download; not queried automatically and never bundled."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://www.segger.com/downloads/jlink/",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Versioned Windows folders (JLink_V*) must be configured in station.json tools.jlinkInstallDir if not on PATH."
+      ],
+      "verificationLevel": "reference_bench_verified",
+      "missingImpact": "JLinkGDBServerCL and probe connectivity are unavailable; SWD/GDB operations cannot run."
+    },
+    {
+      "componentId": "arm-gnu-gdb",
+      "displayName": "Arm GNU Toolchain GDB (arm-none-eabi-gdb / gdb-multiarch)",
+      "componentType": "host_toolchain",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": null,
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": ">=12.0 (reference 14.3.rel1)",
+      "testedVersion": "14.3.rel1",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "GPLv3 external vendor package; not queried automatically and never bundled."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Missing GDB blocks source-level Preserve Attach and Launch via check_symbols.py MISSING_GDB."
+      ],
+      "verificationLevel": "reference_bench_verified",
+      "missingImpact": "Source-level GDB debugging, DWARF line-table verification, backtraces, and local variable inspection are blocked."
+    },
+    {
+      "componentId": "keil-uv4",
+      "displayName": "Keil MDK (µVision / UV4.exe)",
+      "componentType": "host_toolchain",
+      "requiredProfiles": ["standard", "full"],
+      "requirementLevel": "optional",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": null,
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "Keil MDK v5 (µVision / UV4.exe, project-dependent)",
+      "testedVersion": "V5.41.0.0",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Proprietary optional toolchain. UV4.exe is the official CLI binary shipped with Keil MDK 5 (µVision) — legacy Keil 4 is NOT required. Needed only when building or flashing Keil .uvprojx/.uvproj projects."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://www.keil.com/download/product/",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Missing Keil MDK (µVision / UV4.exe) affects ONLY Keil build (scripts/keil_build.py) and Serial-Agent Keil bridge commands; it does NOT degrade Standard or Full base readiness.",
+        "UV4.exe is used by Keil MDK 5 (µVision) and does NOT imply legacy Keil 4 is required."
+      ],
+      "verificationLevel": "offline_verified",
+      "missingImpact": "Keil compilation and Serial-Agent Keil build/flash tools are unavailable. Standard/Full base workflows and J-Link debugging or flashing with existing ELF/AXF/BIN/HEX remain unaffected."
+    },
+    {
+      "componentId": "vscode",
+      "displayName": "Visual Studio Code",
+      "componentType": "host_app",
+      "requiredProfiles": ["full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": "https://github.com/microsoft/vscode",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": ">=1.85.0",
+      "minVersion": "1.85.0",
+      "testedVersion": "1.85.0+",
+      "upstreamLatest": {
+        "version": null,
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Required ONLY for Full profile (hosts ranceowo.serialagent-vscode). Standard profile does NOT require VS Code."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://code.visualstudio.com/download",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "VS Code <1.85.0 does not meet ranceowo.serialagent-vscode@1.2.1 engine requirements."
+      ],
+      "verificationLevel": "offline_verified",
+      "missingImpact": "Full profile cannot host the Serial Agent VS Code extension and Bridge; Standard SWD/GDB profile remains usable."
+    },
+    {
+      "componentId": "serial-agent-mcp",
+      "displayName": "Serial-Agent MCP (Upstream Unmodified, 14-Tool Commit)",
+      "componentType": "mcp_server",
+      "requiredProfiles": ["full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": "https://github.com/Rance-OwO/Serial-Agent",
+      "sourceCommit": "69d19338ef1eface1efba3b879b65010380492fd",
+      "releaseTag": null,
+      "recommendedVersion": "1.1.0+git.69d1933",
+      "testedVersion": "1.1.0+git.69d1933",
+      "expectedToolCount": 14,
+      "recommendedEntrypoint": "dist/serial-agent-mcp-1.1.0.js",
+      "blockedEntrypoints": ["dist/index.js"],
+      "minimumExtensionVersionFor14Tools": "1.2.1",
+      "unverifiedCandidates": [
+        {
+          "id": "npm-@ranceowo-serial-agent-mcp-1.1.0",
+          "version": "1.1.0",
+          "toolCount": 13,
+          "missingTools": ["run_custom_command"],
+          "downloadUrl": "https://registry.npmjs.org/@ranceowo/serial-agent-mcp/-/serial-agent-mcp-1.1.0.tgz",
+          "sha256": "538F9F65687A86C0EDA7A91CC28A9437826B906616A3287BBE321DB131BE9527",
+          "publishedAt": "2026-04-11",
+          "status": "UNVERIFIED_VERSION",
+          "note": "Shares package.json version 1.1.0 but ships only 13 tools (lacks run_custom_command); MUST NOT be treated as equivalent to 14-tool commit 69d1933."
+        }
+      ],
+      "upstreamLatest": {
+        "version": "1.1.0 (npm, 13 tools) / main 69d1933 (source, 14 tools)",
+        "commit": "69d19338ef1eface1efba3b879b65010380492fd",
+        "checkedAt": "2026-12-31",
+        "notes": "Static snapshot on 2026-12-31. No GitHub release tag matches 69d1933. Note: upstream package.json declares version 1.1.0 while MCP initialize serverInfo.version returns 1.0.1."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/Rance-OwO/Serial-Agent/archive/69d19338ef1eface1efba3b879b65010380492fd.zip",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [
+        "get_serial_status",
+        "list_serial_ports",
+        "connect_serial",
+        "disconnect_serial",
+        "read_serial_log",
+        "send_serial_data",
+        "clear_serial_log",
+        "wait_for_output",
+        "send_and_wait",
+        "check_keil_config",
+        "build_keil_project",
+        "flash_keil_firmware",
+        "build_and_flash_keil",
+        "run_custom_command"
+      ],
+      "optionalTools": [],
+      "criticalSchemaRules": {
+        "connect_serial": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": ["port"],
+          "paramRules": {
+            "port": { "types": ["string"] },
+            "baudRate": { "types": ["integer", "number"] },
+            "dataBits": { "types": ["integer", "number"] },
+            "stopBits": { "types": ["integer", "number"] },
+            "parity": { "types": ["string"] }
+          }
+        },
+        "send_serial_data": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": ["data"],
+          "paramRules": {
+            "data": { "types": ["string"] },
+            "hexMode": { "types": ["boolean"] },
+            "lineEnding": { "types": ["string"] }
+          }
+        },
+        "flash_keil_firmware": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {
+            "artifactPath": { "types": ["string"] }
+          }
+        },
+        "run_custom_command": {
+          "expectedRequiredParams": [],
+          "allowedRequiredParams": [],
+          "paramRules": {}
+        }
+      },
+      "contractFixture": "tests/fixtures/serial_agent_mcp_tools.json",
+      "knownIncompatibilities": [
+        "Upstream commit 69d1933 package.json declares 1.1.0 while MCP initialize serverInfo.version returns 1.0.1 (metadata discrepancy; validate 14-tool schema via --runtime-probe).",
+        "dist/index.js is a 61 B stub that can silently exit empty; always use dist/serial-agent-mcp-1.1.0.js.",
+        "npm @ranceowo/serial-agent-mcp@1.1.0 ships 13 tools (missing run_custom_command) and is classified as UNVERIFIED_VERSION, not equivalent to 14-tool commit 69d1933.",
+        "14-tool run_custom_command calls POST /api/custom/run and requires ranceowo.serialagent-vscode >= 1.2.1.",
+        "Build/flash/custom tools inherit a 5-second HTTP timeout while IDE tasks continue asynchronously (HTTP 409 KEIL_TASK_BUSY on retry)."
+      ],
+      "verificationLevel": "offline_and_reference_bench_verified",
+      "missingImpact": "UART/USB CDC log capture, serial command triage, and Serial-Agent Keil bridge actions are unavailable; Standard SWD/GDB profile remains usable."
+    },
+    {
+      "componentId": "serial-agent-vscode-ext",
+      "displayName": "Serial Agent VS Code Extension",
+      "componentType": "vscode_extension",
+      "requiredProfiles": ["full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "extensionId": "ranceowo.serialagent-vscode",
+      "sourceRepository": "https://github.com/Rance-OwO/Serial-Agent",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "1.2.1",
+      "minVersion": "1.2.1",
+      "testedVersion": "1.2.1",
+      "upstreamLatest": {
+        "version": "1.2.1",
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Static Marketplace snapshot verified on 2026-12-31 (updated 2026-08-22, requires VS Code >=1.85.0)."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=ranceowo.serialagent-vscode",
+      "vsixDownloadUrl": "https://ranceowo.gallerycdn.vsassets.io/extensions/ranceowo/serialagent-vscode/1.2.1/1787399540363/Microsoft.VisualStudio.Services.VSIXPackage",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Versions earlier than 1.2.1 (e.g., 1.1.0 / 1.1.12) lack POST /api/custom/run required by the 14-tool Serial-Agent MCP."
+      ],
+      "verificationLevel": "reference_bench_verified",
+      "missingImpact": "Serial Agent Bridge will not start inside VS Code, disabling Full profile serial and IDE bridge operations."
+    },
+    {
+      "componentId": "serial-agent-bridge",
+      "displayName": "Serial Agent Local Bridge Runtime",
+      "componentType": "local_bridge",
+      "requiredProfiles": ["full"],
+      "requirementLevel": "required",
+      "relationshipType": "runtime_dependency",
+      "sourceRepository": "https://github.com/Rance-OwO/Serial-Agent",
+      "sourceCommit": null,
+      "releaseTag": null,
+      "recommendedVersion": "managed by ranceowo.serialagent-vscode@1.2.1",
+      "testedVersion": "managed by ranceowo.serialagent-vscode@1.2.1",
+      "bridgePathHint": "~/.serialagent/bridge.json",
+      "staleThresholdHours": 24,
+      "upstreamLatest": {
+        "version": "1.2.1",
+        "commit": null,
+        "checkedAt": "2026-12-31",
+        "notes": "Lifecycle managed by VS Code extension; contains local port and sensitive auth token."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=ranceowo.serialagent-vscode",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Never print raw bridge.json contents or its auth token in logs or terminal output.",
+        "A stale bridge.json (>24h) usually means VS Code or the Serial Agent extension is not currently active."
+      ],
+      "verificationLevel": "static_file_check_only",
+      "missingImpact": "Serial-Agent MCP cannot reach the VS Code Bridge API; open VS Code with ranceowo.serialagent-vscode@1.2.1 active."
+    },
+    {
+      "componentId": "notnameuse-embedded-debug-skill",
+      "displayName": "notnameuse/embedded-debug-skill (Upstream Ancestor)",
+      "componentType": "upstream_skill",
+      "requiredProfiles": [],
+      "requirementLevel": "not_required",
+      "relationshipType": "absorbed_adapted",
+      "sourceRepository": "https://github.com/notnameuse/embedded-debug-skill",
+      "sourceCommit": "001a30c677ee473a871af35fe392e494eca4542f",
+      "releaseTag": null,
+      "recommendedVersion": null,
+      "testedVersion": null,
+      "upstreamLatest": {
+        "version": null,
+        "commit": "001a30c677ee473a871af35fe392e494eca4542f",
+        "checkedAt": "2026-12-31",
+        "notes": "MIT upstream ancestor with no tags/releases. Already absorbed and adapted into firmware-debug-workflow and firmware-debug-gdb."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/notnameuse/embedded-debug-skill",
+      "installationGuide": "docs/project-origins.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Do NOT install alongside firmware-debug-agent; triggers duplicate workflow/GDB routing conflicts."
+      ],
+      "verificationLevel": "design_and_source_adapted",
+      "missingImpact": "None. Absence is the expected healthy configuration."
+    },
+    {
+      "componentId": "upstream-klievan-jlink-mcp",
+      "displayName": "Upstream Klievan/jlink-mcp (Unpatched 48-Tool Base)",
+      "componentType": "upstream_mcp",
+      "requiredProfiles": [],
+      "requirementLevel": "not_required",
+      "relationshipType": "replaced_upstream",
+      "sourceRepository": "https://github.com/Klievan/jlink-mcp",
+      "sourceCommit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+      "releaseTag": "v0.8.0",
+      "recommendedVersion": null,
+      "testedVersion": null,
+      "upstreamLatest": {
+        "version": "v0.8.0",
+        "commit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+        "checkedAt": "2026-12-31",
+        "notes": "Replaced by companion fork 0.8.0-fwdbg.2 (49 tools). Retain only as contract comparison baseline."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/Klievan/jlink-mcp/releases/tag/v0.8.0",
+      "installationGuide": "docs/mcp-compatibility.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": "tests/fixtures/jlink_mcp_tools_v0_8_0.json",
+      "knownIncompatibilities": [
+        "Lacks gdb_short_halt_experiment, exitPolicy, maxAttempts, Windows MI async interrupt, and safe DEMCR RMW disarm."
+      ],
+      "verificationLevel": "contract_baseline_only",
+      "missingImpact": "None. Replaced by companion fork jlink-mcp 0.8.0-fwdbg.2."
+    },
+    {
+      "componentId": "fork-bundled-embedded-debugging-skill",
+      "displayName": "jlink-mcp Bundled embedded-debugging Skill",
+      "componentType": "upstream_skill",
+      "requiredProfiles": [],
+      "requirementLevel": "not_required",
+      "relationshipType": "replaced_upstream",
+      "sourceRepository": "https://github.com/Klievan/jlink-mcp",
+      "sourceCommit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+      "releaseTag": "v0.8.0",
+      "recommendedVersion": null,
+      "testedVersion": null,
+      "upstreamLatest": {
+        "version": "v0.8.0",
+        "commit": "ad0c023946ee5400bf5a87f739bef0595cccef97",
+        "checkedAt": "2026-12-31",
+        "notes": "Bundled inside jlink-mcp/skills/embedded-debugging. Do NOT enable alongside firmware-debug-agent."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/Klievan/jlink-mcp",
+      "installationGuide": "docs/installation.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Enabling embedded-debugging alongside firmware-debug-workflow and firmware-debug-gdb causes Skill routing conflict."
+      ],
+      "verificationLevel": "conflict_guard_only",
+      "missingImpact": "None. Not enabling it is the expected healthy configuration."
+    },
+    {
+      "componentId": "serial-agent-upstream-skill",
+      "displayName": "Rance-OwO/Serial-Agent packages/serialagent-skill",
+      "componentType": "upstream_skill",
+      "requiredProfiles": [],
+      "requirementLevel": "not_required",
+      "relationshipType": "optional_non_required",
+      "sourceRepository": "https://github.com/Rance-OwO/Serial-Agent",
+      "sourceCommit": "69d19338ef1eface1efba3b879b65010380492fd",
+      "releaseTag": null,
+      "recommendedVersion": null,
+      "testedVersion": null,
+      "upstreamSkillMdLfSha256": "F7F7D72EB195034B5D2D4A3CFEFACFA3DCB60B0D9DF18CFD1F23416716CE6AAC",
+      "upstreamSkillMdRawCrlfSha256": "A844ACEDF248D1BD0FD8C585C2BD4F53DF13DAC644C4C1366590E086BC0D77E1",
+      "upstreamLatest": {
+        "version": "1.1.0 (source only; not on npm)",
+        "commit": "69d19338ef1eface1efba3b879b65010380492fd",
+        "checkedAt": "2026-12-31",
+        "notes": "Upstream SKILL.md lacks YAML frontmatter, so some AI hosts will not auto-discover it without local edits."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/Rance-OwO/Serial-Agent/tree/69d19338ef1eface1efba3b879b65010380492fd/packages/serialagent-skill",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Upstream SKILL.md lacks YAML frontmatter; local copies with frontmatter trigger localModificationDetected."
+      ],
+      "verificationLevel": "not_required",
+      "missingImpact": "None. firmware-debug-workflow already covers Serial-Agent MCP routing."
+    },
+    {
+      "componentId": "zhinkgit-embeddedskills",
+      "displayName": "zhinkgit/embeddedskills (Design Reference Only)",
+      "componentType": "upstream_skill",
+      "requiredProfiles": [],
+      "requirementLevel": "not_required",
+      "relationshipType": "design_reference",
+      "sourceRepository": "https://github.com/zhinkgit/embeddedskills",
+      "sourceCommit": "2544b2d27990f832a68c95a7c731f5890e679dc8",
+      "releaseTag": "v0.3.0",
+      "recommendedVersion": null,
+      "testedVersion": null,
+      "overlappingSkills": ["workflow", "jlink", "keil", "serial"],
+      "nonOverlappingSkills": ["gcc", "eide", "can", "net", "terminal", "openocd", "probe-rs"],
+      "upstreamLatest": {
+        "version": "v0.3.0 (main 1f3566d)",
+        "commit": "1f3566d33654f8a10b3467da78a11d1b04143fac",
+        "checkedAt": "2026-12-31",
+        "notes": "Static snapshot on 2026-12-31. Overlapping skills conflict with firmware-debug-agent; non-overlapping subset is unverified."
+      },
+      "checkedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/zhinkgit/embeddedskills/archive/refs/tags/v0.3.0.zip",
+      "installationGuide": "docs/dependencies.md",
+      "requiredTools": [],
+      "optionalTools": [],
+      "criticalSchemaRules": {},
+      "contractFixture": null,
+      "knownIncompatibilities": [
+        "Overlapping Skills (workflow, jlink, keil, serial) conflict with firmware-debug-agent routing and safety policies.",
+        "Non-overlapping Skills (gcc, eide, can, net, terminal, openocd, probe-rs) are unverified independent user options."
+      ],
+      "verificationLevel": "design_reference_only",
+      "missingImpact": "None. Absence is the expected healthy configuration."
+    }
+  ]
+}

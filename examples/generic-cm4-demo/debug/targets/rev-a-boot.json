@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "projectId": "generic-cm4-demo-rev-a-boot",
+  "target": {
+    "device": "GENERIC_CM4_DEMO",
+    "architecture": "cortex-m4",
+    "hardwareRevision": "RevA",
+    "svdPath": "docs/svd/GENERIC_CM4_DEMO.svd"
+  },
+  "build": {
+    "system": "keil",
+    "projectFile": "mdk/demo_boot.uvprojx",
+    "targetName": "Demo_RevA_Boot",
+    "imageRole": "bootloader",
+    "symbolFile": "build/rev_a_boot/demo_boot.axf",
+    "flashArtifact": "build/rev_a_boot/demo_boot.hex",
+    "expectedSymbolSha256": null,
+    "expectedFlashArtifactSha256": null
+  },
+  "binding": {
+    "workspaceRoot": ".",
+    "projectConfigPath": "debug/targets/rev-a-boot.json",
+    "keilProjectFile": "mdk/demo_boot.uvprojx",
+    "targetName": "Demo_RevA_Boot",
+    "device": "GENERIC_CM4_DEMO",
+    "hardwareRevision": "RevA",
+    "imageRole": "bootloader"
+  },
+  "flash": {
+    "owner": "serial-agent-keil",
+    "defaultFlashAllowed": false,
+    "allowedRanges": [
+      {
+        "name": "bootloader",
+        "start": "0x08000000",
+        "size": "0x00004000"
+      }
+    ],
+    "protectedRanges": [
+      {
+        "name": "app_slot",
+        "start": "0x08004000",
+        "size": "0x0003C000"
+      }
+    ],
+    "requireVerify": true
+  },
+  "evidence": {
+    "channels": ["uart", "gdb"],
+    "prefer": ["uart", "gdb"]
+  },
+  "debug": {
+    "defaultIntent": "preserve-attach",
+    "allowAutoReset": false,
+    "haltSafetyPolicy": "confirm-before-halt",
+    "exitPolicy": "leave-halted",
+    "entrySymbol": "main"
+  }
+}

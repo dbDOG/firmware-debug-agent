@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "projectId": "sample-firmware-app",
+  "target": {
+    "device": "YOUR_MCU_DEVICE",
+    "architecture": "cortex-m4",
+    "svdPath": "docs/svd/YOUR_MCU_DEVICE.svd"
+  },
+  "build": {
+    "system": "keil",
+    "projectFile": "MDK-ARM/app.uvprojx",
+    "targetName": "App_Debug",
+    "imageRole": "app",
+    "symbolFile": "build/app/app.axf"
+  },
+  "flash": {
+    "owner": "serial-agent-keil",
+    "allowedRanges": [
+      {
+        "name": "app_flash",
+        "start": "0x08004000",
+        "size": "0x0007C000"
+      }
+    ],
+    "protectedRanges": [
+      {
+        "name": "bootloader",
+        "start": "0x08000000",
+        "size": "0x00004000"
+      }
+    ],
+    "requireVerify": true
+  },
+  "evidence": {
+    "channels": ["uart", "rtt", "gdb"],
+    "prefer": ["uart", "rtt"]
+  },
+  "debug": {
+    "defaultIntent": "preserve-attach",
+    "allowAutoReset": false,
+    "haltSafetyPolicy": "confirm-before-halt",
+    "exitPolicy": "leave-halted",
+    "entrySymbol": "main"
+  }
+}

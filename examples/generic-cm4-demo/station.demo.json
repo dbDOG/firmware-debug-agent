@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "stationId": "demo-bench-01",
+  "probe": {
+    "provider": "jlink",
+    "interface": "SWD",
+    "speedKHz": 1000,
+    "selection": "auto-if-single",
+    "serialNumber": null
+  },
+  "uart": {
+    "port": "COM_UNSET",
+    "baudRate": 115200,
+    "usbIdentity": {
+      "vid": null,
+      "pid": null,
+      "serial": null,
+      "pnpDeviceId": null
+    }
+  },
+  "tools": {
+    "keilPath": "<KEIL_INSTALL_DIR>/UV4/UV4.exe",
+    "jlinkInstallDir": "<SEGGER_JLINK_DIR>",
+    "gdbPath": "<ARM_GNU_TOOLCHAIN_DIR>/bin/arm-none-eabi-gdb.exe"
+  },
+  "gdbServer": {
+    "host": "localhost",
+    "port": 2331,
+    "rttTelnetPort": 19021,
+    "swoPort": 2332
+  },
+  "preflight": {
+    "requireOfficialProbe": false,
+    "requireSerialNumber": false,
+    "allowUnknownHardwareVersion": true
+  }
+}

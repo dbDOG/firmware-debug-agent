@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "sessionId": "20260101T000000Z-sample-0001",
+  "projectId": "sample-firmware-app",
+  "stationId": "bench-01",
+  "dataHome": "<FIRMWARE_DEBUG_HOME>",
+  "boardBinding": {
+    "probe": {
+      "provider": "jlink",
+      "serialNumber": null,
+      "identityMethod": "single-device"
+    },
+    "uartIdentity": {
+      "port": null,
+      "verified": false
+    },
+    "confirmedForWrite": false
+  },
+  "build": {
+    "targetName": "App_Debug",
+    "symbolFile": "build/app/app.axf",
+    "symbolSha256": null,
+    "flashArtifact": null,
+    "flashArtifactSha256": null
+  },
+  "operations": {
+    "flashOwner": null,
+    "flashVerification": "not-performed",
+    "gdbIntent": "preserve-attach",
+    "probeOwner": "jlink-mcp",
+    "gdbConnected": false,
+    "breakpointsCreated": [],
+    "status": "initialized"
+  },
+  "final": {
+    "mcuState": "unknown",
+    "exitPolicyApplied": null,
+    "probeReleased": false,
+    "breakpointsCleared": false,
+    "regression": "not-run"
+  }
+}

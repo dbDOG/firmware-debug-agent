@@ -1,0 +1,41 @@
+{
+  "mcp": "serial-agent-mcp",
+  "sourceCommit": "69d19338ef1eface1efba3b879b65010380492fd",
+  "defaultHttpTimeoutMs": 5000,
+  "tools": {
+    "get_serial_status": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "list_serial_ports": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "connect_serial": {
+      "params": ["port", "baudRate", "dataBits", "stopBits", "parity"],
+      "timeoutOverride": false,
+      "availableInNpm110": true
+    },
+    "disconnect_serial": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "read_serial_log": { "params": ["lines"], "timeoutOverride": false, "availableInNpm110": true },
+    "send_serial_data": {
+      "params": ["data", "hexMode", "lineEnding"],
+      "timeoutOverride": false,
+      "availableInNpm110": true
+    },
+    "clear_serial_log": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "wait_for_output": {
+      "params": ["pattern", "timeout", "scanBuffer"],
+      "timeoutOverride": true,
+      "availableInNpm110": true
+    },
+    "send_and_wait": {
+      "params": ["data", "pattern", "timeout", "hexMode", "lineEnding"],
+      "timeoutOverride": true,
+      "availableInNpm110": true
+    },
+    "check_keil_config": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "build_keil_project": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "flash_keil_firmware": {
+      "params": ["artifactPath"],
+      "timeoutOverride": false,
+      "availableInNpm110": true
+    },
+    "build_and_flash_keil": { "params": [], "timeoutOverride": false, "availableInNpm110": true },
+    "run_custom_command": { "params": [], "timeoutOverride": false, "availableInNpm110": false }
+  }
+}
