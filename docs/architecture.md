@@ -4,6 +4,14 @@
 
 ## 1. System Topology & Data Links
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-en-light.svg">
+  <img alt="firmware-debug-agent system architecture showing the AI coding host loading two peer Skills and Python scripts while calling dbDOG/jlink-mcp and optional Serial-Agent MCP directly" src="assets/architecture-en-light.svg" width="100%">
+</picture>
+
+Detailed component & protocol view:
+
 ```mermaid
 flowchart TB
     Dev["Embedded Developer<br/>(Natural Language)"] --> Host["AI Coding Host<br/>(Claude Code / Codex / Cursor / Antigravity)"]
@@ -12,7 +20,7 @@ flowchart TB
         direction TB
         WF["Skill: firmware-debug-workflow<br/>Evidence routing, 5-layer triage,<br/>Build -> Flash -> Verify"]
         GDB_S["Skill: firmware-debug-gdb<br/>Probe Test / Preserve Attach / Launch,<br/>Safe teardown"]
-        PY["11 Deterministic Python 3 Scripts<br/>(Stdlib only, offline gates & OS locks)"]
+        PY["12 Deterministic Python 3 Scripts<br/>(Stdlib only, offline gates, dep checks & OS locks)"]
         CFG["3-Layer Config & State<br/>Project / Station / Session"]
     end
 

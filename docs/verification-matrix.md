@@ -4,7 +4,7 @@
 >
 > - **`[离线验证通过]` / `[Offline Verified]`**: Verified via zero-hardware Python `unittest` suites, synthetic ELF32/Intel HEX/BIN fixtures, OS file-lock concurrency tests, Node/TypeScript unit suites, loopback RSP integration tests, and standalone ordinary-file packaging verification.
 > - **`[Mock MCP]`**: Verified with a real AI model (Antigravity CLI) against isolated Recording Mock MCP servers—confirms natural-language routing and safety phrasing, **not** physical hardware execution.
-> - **`[单一参考平台已实测]` / `[Reference Bench Verified]`**: Verified on **one** Windows + ARM Cortex-M4 + J-Link SWD reference bench using the internal hardware-tested build **`0.8.0-local.2-rc.1`**. Do **not** generalize single-bench results to arbitrary MCUs, probes, or OS hosts, and distinguish the tested build (`0.8.0-local.2-rc.1`) from the freshly rebuilt public source candidate (`0.8.0-fwdbg.2`).
+> - **`[单一参考平台已实测]` / `[Reference Bench Verified]`**: Verified on **one** Windows + ARM Cortex-M4 + J-Link SWD reference bench using the internal hardware-tested build **`0.8.0-local.2-rc.1`**. Do **not** generalize single-bench results to arbitrary MCUs, probes, or OS hosts, and distinguish the tested build (`0.8.0-local.2-rc.1`) from the freshly rebuilt public release (`0.8.0-fwdbg.2`).
 > - **`[未真机验证]` / `[Not Hardware Verified]`**: Depends on live physical microcontrollers, additional debug probes, other OS hosts, or deferred policies (`exitPolicy="reset"`) not yet executed on real hardware.
 
 ---

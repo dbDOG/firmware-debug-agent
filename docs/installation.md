@@ -8,8 +8,9 @@ Recommended sibling layout:
 
 ```text
 workspace/
-├── firmware-debug-agent/   # Main repo (1.0.0)
-└── jlink-mcp/              # Companion fork (0.8.0-fwdbg.2)
+├── firmware-debug-agent/   # Main repo (v1.0.0)
+├── jlink-mcp/              # Companion fork (v0.8.0-fwdbg.2)
+└── Serial-Agent/           # Full profile only (commit 69d1933)
 ```
 
 ## Choose Your Profile: Standard vs Full
@@ -73,11 +74,11 @@ python3 -B scripts/init_environment.py --data-home "$HOME/.firmware-debug" --che
 
 ## 3. Build & Verify the Companion `jlink-mcp` Fork (`0.8.0-fwdbg.2`)
 
-From `workspace/` (or `cd ../jlink-mcp` if currently in `workspace/firmware-debug-agent/`):
+Run from `workspace/` (or run `cd ..` first if you are currently inside `workspace/firmware-debug-agent/`):
 
 ```powershell
-# 1. Clone the companion fork as a sibling repo (network required; planned GitHub URL)
-git clone https://github.com/dbDOG/jlink-mcp.git
+# 1. Clone the companion fork at the official release tag (network required)
+git clone --branch v0.8.0-fwdbg.2 https://github.com/dbDOG/jlink-mcp.git
 cd jlink-mcp
 
 # 2. Install locked dependencies (network required) and compile TypeScript -> out/mcp/standalone.js
@@ -189,7 +190,22 @@ For workspace-scoped discovery in hosts that read `.agents/skills.json`, point `
 
 ## 5. Register Both Independent MCP Servers
 
-Add both servers to your AI host's MCP configuration file (Claude Code, Cursor, Antigravity, Codex, etc.), replacing the placeholders with your actual local paths (use forward slashes `/` or escaped `\\` in JSON on Windows):
+Add `jlink-mcp` (and for Full profile, `serial-agent`) to your AI host's MCP configuration file, replacing the placeholders with your actual local paths (use forward slashes `/` or escaped `\\` in JSON on Windows).
+
+> **Host Verification Scope**: Standard MCP (`stdio`) and Markdown Skill conventions allow integration with MCP-capable hosts (such as Antigravity CLI, Claude Code, Cursor, or Codex), but **MCP protocol compatibility does not mean every AI host has been individually verified**. Real AI routing and Skill discovery verification so far was performed on **Antigravity CLI** (against isolated Recording Mock MCPs).
+
+For the **Full profile**, first build the pinned `Rance-OwO/Serial-Agent` commit (`69d19338ef1eface1efba3b879b65010380492fd`) from `workspace/`:
+
+```powershell
+git clone https://github.com/Rance-OwO/Serial-Agent.git
+cd Serial-Agent
+git checkout 69d19338ef1eface1efba3b879b65010380492fd
+npm ci
+npm run build --workspace=packages/serialagent-mcp
+code --install-extension ranceowo.serialagent-vscode@1.2.1
+```
+
+Then open VS Code and activate the **Serial Agent** extension so it starts the local Bridge (`~/.serialagent/bridge.json`; never print its raw auth token).
 
 ```json
 {
@@ -206,7 +222,7 @@ Add both servers to your AI host's MCP configuration file (Claude Code, Cursor, 
     },
     "serial-agent": {
       "command": "node",
-      "args": ["<PATH_TO_SERIAL_AGENT>/dist/serial-agent-mcp-1.1.0.js"]
+      "args": ["<PATH_TO_WORKSPACE>/Serial-Agent/packages/serialagent-mcp/dist/serial-agent-mcp-1.1.0.js"]
     }
   }
 }
@@ -215,7 +231,7 @@ Add both servers to your AI host's MCP configuration file (Claude Code, Cursor, 
 Notes:
 - Leave `JLINK_DEVICE` unset if you work across multiple boards and configure targets per project via `debug/project.json` or `set_device`.
 - Use a conservative `JLINK_SPEED` (`100`–`1000` kHz) during initial bringup.
-- For `Serial Agent MCP` (Full profile only), launch `dist/serial-agent-mcp-1.1.0.js` (never `dist/index.js`) and ensure `ranceowo.serialagent-vscode@1.2.1` is active in VS Code (`>=1.85.0`). See [dependencies.md](dependencies.md) for npm `1.1.0` 13-tool vs 14-tool caveats.
+- For `Serial Agent MCP` (Full profile only), launch `packages/serialagent-mcp/dist/serial-agent-mcp-1.1.0.js` (never `dist/index.js`) and ensure `ranceowo.serialagent-vscode@1.2.1` is active in VS Code (`>=1.85.0`). See [dependencies.md](dependencies.md) for npm `1.1.0` 13-tool vs 14-tool caveats.
 - On Linux/macOS, drop `.exe` from `GDB_PATH` (e.g., `/usr/bin/arm-none-eabi-gdb`).
 
 ## 6. Uninstalling

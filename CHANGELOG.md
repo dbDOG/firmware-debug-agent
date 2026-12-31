@@ -8,7 +8,7 @@ First official source-only GitHub release (`https://github.com/dbDOG/firmware-de
 
 ### Added (Release Identity & Licensing)
 - Added standard MIT [LICENSE](LICENSE) (`Copyright (c) 2026 dbDOG`).
-- Finalized official repository links, `SECURITY.md` (GitHub Private Vulnerability Reporting, noting repository setting requirement), `CONTRIBUTING.md`, and GitHub Issue reporting (no personal email published).
+- Finalized official repository links, `SECURITY.md`, `CONTRIBUTING.md`, and GitHub Issue reporting guidelines.
 - Added uninstall instructions in `docs/installation.md` and documented the upstream `Serial-Agent` commit `69d1933` `package.json` (`1.1.0`) vs MCP `initialize` (`1.0.1`) version metadata discrepancy.
 
 ### Improved (Keil Decoupling & External Prebuilt Artifacts)

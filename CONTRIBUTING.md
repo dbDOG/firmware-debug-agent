@@ -37,5 +37,5 @@ python -B scripts/package_skills.py verify --dest dist/skills --json
 ## License & Attribution
 
 - By submitting contributions (via pull requests or [GitHub Issues](https://github.com/dbDOG/firmware-debug-agent/issues)), ensure you have the right to license your changes under the project's [MIT License](LICENSE) (`Copyright (c) 2026 dbDOG`).
-- No personal email is published; use GitHub Issues for normal collaboration and Private Vulnerability Reporting for security defects (see [SECURITY.md](SECURITY.md)).
+- Use [GitHub Issues](https://github.com/dbDOG/firmware-debug-agent/issues) for general collaboration, and follow [SECURITY.md](SECURITY.md) for security or hardware-safety defects.
 - Preserve all upstream copyright notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

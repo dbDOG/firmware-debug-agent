@@ -7,7 +7,7 @@ This project orchestrates two independent MCP servers without introducing a rela
 Accurately distinguish the three J-Link MCP versions:
 - **Upstream `Klievan/jlink-mcp` `v0.8.0`** (`ad0c023`, 48 tools): unmodified upstream release.
 - **Local Hardware-Tested Reference Build `0.8.0-local.2-rc.1`** (49 tools): private bench build that passed single-bench Windows + ARM Cortex-M4 + J-Link SWD hardware regressions (short-Halt + safe `DEMCR` RMW + `hbreak`/`next`/`step`/backtrace/locals + Windows MI `-exec-interrupt` + `leave-running`).
-- **Public Source Candidate `0.8.0-fwdbg.2`** (49 tools): public MIT source-only fork (`package.json`, `server.json`, `.claude-plugin/plugin.json` all aligned to `0.8.0-fwdbg.2`). Rebuilt artifacts from the public source tree carry metadata-synchronized manifests and are **offline verified**; do not claim a fresh local rebuild as directly hardware-tested without running bench checks on your own target.
+- **Public Release `0.8.0-fwdbg.2`** (49 tools): public MIT source-only fork (`package.json`, `server.json`, `.claude-plugin/plugin.json` all aligned to `0.8.0-fwdbg.2`). Rebuilt artifacts from the public source tree carry metadata-synchronized manifests and are **offline verified**; do not claim a fresh local rebuild as directly hardware-tested without running bench checks on your own target.
 
 | Capability | Upstream `Klievan/jlink-mcp` (`v0.8.0`, 48 tools) | Public Companion Fork (`0.8.0-fwdbg.2`, 49 tools) | Workflow Impact |
 | --- | --- | --- | --- |

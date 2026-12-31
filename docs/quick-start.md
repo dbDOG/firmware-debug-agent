@@ -14,37 +14,37 @@ workspace/
 
 ## Step 1: Clone Both Repositories as Siblings (Network Required)
 
-**Windows PowerShell** (also works in Bash by replacing `New-Item` with `mkdir -p`):
+Run from your chosen **parent directory** (e.g., `<YOUR_DEV_DIR>` or `~/dev`; works in PowerShell and Bash):
 
 ```powershell
 mkdir workspace
 cd workspace
-git clone https://github.com/dbDOG/firmware-debug-agent.git
-git clone https://github.com/dbDOG/jlink-mcp.git
+git clone --branch v1.0.0 https://github.com/dbDOG/firmware-debug-agent.git
+git clone --branch v0.8.0-fwdbg.2 https://github.com/dbDOG/jlink-mcp.git
 ```
 
-## Step 2: Run Offline Config & Unit Checks (No Hardware)
+## Step 2: Pre-Install Environment & Config Check (No Hardware)
 
 Prerequisite: **Python 3.10+** (standard library only; zero `pip` packages). From `workspace/`:
 
 ```powershell
 cd firmware-debug-agent
 
-# Preview private runtime storage (zero disk writes)
-# PowerShell:
+# 1. Pre-install dependency check (Standard profile; see docs/dependencies.md for Full)
+#    Note: jlink-mcp reports MISSING until Step 6 builds it — this is expected before build.
+python -B scripts/check_dependencies.py --profile standard
+
+# 2. Preview private runtime storage (zero disk writes)
+#    PowerShell:
 python -B scripts/init_environment.py --data-home "$env:USERPROFILE\.firmware-debug" --dry-run --json
-# Bash (macOS / Linux):
-# python3 -B scripts/init_environment.py --data-home "$HOME/.firmware-debug" --dry-run --json
+#    Bash (macOS / Linux):
+#    python3 -B scripts/init_environment.py --data-home "$HOME/.firmware-debug" --dry-run --json
 
-# Validate synthetic Cortex-M4 example configs
+# 3. Validate synthetic Cortex-M4 example configs
 python -B scripts/validate_configs.py --project "examples/generic-cm4-demo/debug/targets/rev-a-app.json" --station "examples/generic-cm4-demo/station.demo.json" --json
-
-# Offline dependency baseline check (Standard profile; see docs/dependencies.md for Full)
-python -B scripts/check_dependencies.py --profile standard --json
-
-# Run the offline unit test suite
-python -B -m unittest discover -s tests -q
 ```
+
+> **Optional (for contributors)**: You can also run the developer offline test suite (`python -B -m unittest discover -s tests -q`), though end users do not need to run unit tests to complete installation.
 
 ## Step 3: Package Both Skills (Offline)
 

@@ -17,6 +17,6 @@
 
 If you discover a path-confinement bypass, Flash range validation defect, accidental reset/erase path, or credential handling bug in `scripts/` or `skills/`:
 
-- **General bugs & feature requests**: Use [GitHub Issues](https://github.com/dbDOG/firmware-debug-agent/issues) (no personal email is published).
-- **Security or safety vulnerabilities**: Use **GitHub Private Vulnerability Reporting** on `https://github.com/dbDOG/firmware-debug-agent` (note: this channel requires enabling Private Vulnerability Reporting in repository settings once the repository is created on GitHub).
-- Do **not** include proprietary firmware binaries, real hardware schematics, or live probe/device serial numbers in public issue reports.
+- **General bugs & feature requests**: Open an issue on [GitHub Issues](https://github.com/dbDOG/firmware-debug-agent/issues).
+- **Security or hardware-safety vulnerabilities**: Check whether GitHub's private reporting option is available under the repository's **Security** tab (`https://github.com/dbDOG/firmware-debug-agent/security`). If private reporting is not enabled yet, open a minimal, sanitized [GitHub Issue](https://github.com/dbDOG/firmware-debug-agent/issues) describing the affected component without posting exploit details or sensitive hardware data so maintainers can coordinate remediation.
+- Do **not** include proprietary firmware binaries, real hardware schematics, bridge tokens, or live probe/device serial numbers in public issue reports.

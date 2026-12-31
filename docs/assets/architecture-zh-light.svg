@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-label="firmware-debug-agent — 系统架构">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-fda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-swd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-opt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="960" height="510" rx="14" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="940" height="490" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">firmware-debug-agent — 系统架构</text>
+  <text x="28" y="58" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#475569">AI 宿主加载双 Skill 与脚本，并直接调用独立 MCP 服务（无中转网关）</text>
+
+  <!-- Row 1: Developer -> AI Coding Host -->
+  <rect x="28" y="72" width="186" height="52" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="121" y="95" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#0F172A">嵌入式开发者</text>
+  <text x="121" y="114" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">自然语言指令</text>
+
+  <line x1="214" y1="98" x2="254" y2="98" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="260" y="72" width="672" height="52" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="596" y="95" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A">AI 编程助手宿主</text>
+  <text x="596" y="114" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">Claude Code · Codex · Cursor · Antigravity</text>
+
+  <!-- Direct fan-out from AI Host to 3 independent columns (no relay!) -->
+  <!-- Left branch: AI Host -> firmware-debug-agent -->
+  <path d="M 330 124 L 330 140 L 180 140 L 180 163" stroke="#16A34A" stroke-width="1.8" fill="none" marker-end="url(#arr-fda)"/>
+  <text x="188" y="156" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" font-weight="700" fill="#16A34A">加载 Skill 与脚本</text>
+
+  <!-- Middle branch: AI Host -> dbDOG/jlink-mcp (direct MCP) -->
+  <line x1="502" y1="124" x2="502" y2="163" stroke="#4F46E5" stroke-width="1.9" marker-end="url(#arr-swd)"/>
+  <text x="510" y="150" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" font-weight="700" fill="#4F46E5">直连 MCP（Standard）</text>
+
+  <!-- Right branch: AI Host -> Serial-Agent MCP (direct MCP, Full only) -->
+  <line x1="802" y1="124" x2="802" y2="163" stroke="#D97706" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr-opt)"/>
+  <text x="810" y="150" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" font-weight="700" fill="#D97706">直连 MCP（Full）</text>
+
+  <!-- Row 2: Three Peer Columns -->
+  <!-- Col 1: firmware-debug-agent (Main Repo) -->
+  <rect x="28" y="168" width="304" height="156" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="42" y="191" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="700" fill="#0F172A">firmware-debug-agent</text>
+  <rect x="242" y="176" width="78" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="281" y="190" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="700" fill="#15803D">本仓自带</text>
+
+  <rect x="40" y="204" width="280" height="50" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="180" y="225" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">双独立 Agent Skill</text>
+  <text x="180" y="244" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#475569">workflow 与 gdb 工作流规范</text>
+
+  <rect x="40" y="262" width="280" height="50" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="180" y="283" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">Python 3 脚本与配置</text>
+  <text x="180" y="302" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#475569">工程发现 · 环境预检 · 安全门禁</text>
+
+  <!-- Col 2: dbDOG/jlink-mcp (Companion Fork · Standard) -->
+  <rect x="352" y="168" width="300" height="156" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.9"/>
+  <text x="366" y="191" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="700" fill="#0F172A">dbDOG/jlink-mcp</text>
+  <rect x="526" y="176" width="114" height="20" rx="10" fill="#E0E7FF"/>
+  <text x="583" y="190" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="700" fill="#3730A3">配套 Fork · 标准版</text>
+
+  <rect x="364" y="204" width="276" height="108" rx="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="502" y="234" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#0F172A">J-Link MCP 服务</text>
+  <text x="502" y="260" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">源码构建（stdio 直连）</text>
+  <text x="502" y="286" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#64748B">SWD · GDB MI · SVD · RTT · DEMCR</text>
+
+  <!-- Col 3: Serial-Agent (External · Full Only) -->
+  <rect x="672" y="168" width="260" height="156" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <text x="686" y="191" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="700" fill="#0F172A">Serial-Agent</text>
+  <rect x="822" y="176" width="98" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="871" y="190" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="700" fill="#B45309">外部 · 仅 Full</text>
+
+  <rect x="684" y="204" width="236" height="108" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="802" y="234" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#0F172A">Serial-Agent MCP</text>
+  <text x="802" y="260" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">依赖 VS Code 扩展与 Bridge</text>
+  <text x="802" y="286" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#64748B">UART / USB CDC 串口日志与交互</text>
+
+  <!-- Arrows Row 2 -> Row 3 -->
+  <!-- Python Scripts -> Build / Prebuilt -->
+  <line x1="180" y1="324" x2="180" y2="361" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-gray)"/>
+  <text x="188" y="347" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#64748B">可选 CLI / 预编译接入</text>
+
+  <!-- J-Link MCP -> SEGGER + GDB -->
+  <line x1="482" y1="324" x2="482" y2="361" stroke="#4F46E5" stroke-width="1.9" marker-end="url(#arr-swd)"/>
+  <text x="490" y="347" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#4F46E5">GDB MI / J-Link</text>
+
+  <!-- Serial-Agent MCP -> Target MCU (UART / USB CDC) -->
+  <line x1="802" y1="324" x2="802" y2="361" stroke="#D97706" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr-opt)"/>
+  <text x="810" y="347" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706">UART / USB CDC</text>
+
+  <!-- Row 3: Optional Build + Native Debug Tools + Target MCU -->
+  <!-- Left: Optional Build / Prebuilt Firmware -->
+  <rect x="28" y="366" width="304" height="78" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="42" y="394" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#0F172A">构建 / 外部预编译固件</text>
+  <rect x="256" y="379" width="64" height="20" rx="10" fill="#E2E8F0"/>
+  <text x="288" y="393" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="10" font-weight="700" fill="#475569">可选</text>
+  <text x="42" y="422" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">Keil MDK (UV4.exe) 或 ELF / HEX / BIN</text>
+
+  <!-- Middle: SEGGER J-Link + Arm GNU GDB -->
+  <rect x="352" y="366" width="260" height="78" rx="9" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="482" y="396" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#0F172A">SEGGER J-Link + Arm GNU GDB</text>
+  <text x="482" y="422" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">用户自装 · Standard 必需</text>
+
+  <!-- SWD arrow: SEGGER + GDB -> Target MCU -->
+  <line x1="612" y1="405" x2="665" y2="405" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-swd)"/>
+  <text x="640" y="396" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#4F46E5">SWD</text>
+
+  <!-- Right: Target MCU Board -->
+  <rect x="672" y="366" width="260" height="78" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.9"/>
+  <text x="802" y="398" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="15" font-weight="700" fill="#F8FAFC">目标 MCU 开发板</text>
+  <text x="802" y="424" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#CBD5E1">SWD 调试 + 可选串口链路</text>
+
+  <!-- Footer Legend -->
+  <line x1="28" y1="474" x2="54" y2="474" stroke="#4F46E5" stroke-width="2.2"/>
+  <text x="62" y="478" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">实线：Standard 标准版（不依赖 VS Code 与 Keil）</text>
+
+  <line x1="404" y1="474" x2="430" y2="474" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="438" y="478" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">琥珀虚线：Full 完全版（+ 串口）</text>
+
+  <line x1="678" y1="474" x2="704" y2="474" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="712" y="478" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">灰虚线：可选构建 / 预编译</text>
+</svg>
